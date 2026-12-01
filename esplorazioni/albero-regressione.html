@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Albero di regressione</title><link rel="stylesheet" href="assets/alberi.css?v=20261201-minimo1"></head><body>
+<header class="lesson-heading"><span class="k">MSD · Alberi · Carseats</span><h1>Come si prevedono le vendite?</h1></header>
+<nav class="modi" aria-label="Passaggi della simulazione">
+<button class="tab on" data-panel="split" aria-pressed="true"><b>1</b> Come impara</button>
+<button class="tab" data-panel="tree" aria-pressed="false"><b>2</b> Dentro l’albero</button>
+<button class="tab" data-panel="test" aria-pressed="false"><b>3</b> Train e test</button>
+<button class="tab" data-panel="forest" aria-pressed="false"><b>4</b> La foresta</button>
+<button class="fs" id="fs">Schermo intero</button></nav>
+<section id="panel-split" class="learning-panel">
+<p class="lead" id="split-intro"></p>
+<div class="lesson-grid"><div>
+<div class="row"><label for="split-feature">Variabile</label><select id="split-feature" class="mode-select"></select><button class="btn pri" id="learn">▶ Guarda come impara</button><button class="btn" id="learn-step">Un passaggio</button><button class="btn" id="learn-end" hidden>Mostra tutto</button></div>
+<p id="learning-status" class="learning-status" role="status" hidden></p>
+<div class="row"><span class="depth-label">Profondità massima</span><div class="pills" aria-label="Profondità nella prima schermata"><button data-split-depth="1" class="on" aria-pressed="true">1</button><button data-split-depth="2" aria-pressed="false">2</button><button data-split-depth="3" aria-pressed="false">3</button><button data-split-depth="4" aria-pressed="false">4</button></div><span class="mini" id="split-depth-summary"></span></div>
+<label class="slider-label" for="split-cut">Soglia della prima domanda <b id="split-value"></b></label><input id="split-cut" type="range" min="0" step="1">
+<svg id="split-scatter" viewBox="0 0 760 280" role="img" aria-label="Osservazioni di training e divisione in due gruppi"></svg>
+<div class="two-stats"><div class="stat"><div class="k" id="split-left-title">Primo ramo · Sì</div><div class="v" id="split-left"></div><div id="split-left-n"></div></div><div class="stat"><div class="k" id="split-right-title">Primo ramo · No</div><div class="v" id="split-right"></div><div id="split-right-n"></div></div></div>
+<h2 class="section-title">Le domande e le previsioni</h2><div class="growing-tree" tabindex="0" aria-label="Albero in crescita, scorri orizzontalmente per esplorare i rami"><svg id="split-tree" viewBox="0 0 760 220" role="img" aria-label="Albero alla profondità selezionata"></svg></div><p class="small-note" id="split-growth-note"></p>
+<h2 class="section-title" id="criterion-title"></h2><label class="toggle-row"><input id="curve-zero" type="checkbox">Mostra scala da zero</label><p class="small-note" id="curve-scale-note"></p><svg id="split-curve" viewBox="0 0 760 260" role="img" aria-label="Criterio di divisione per ogni soglia ammissibile"></svg><div id="curve-result" class="curve-result"></div>
+</div><aside class="side">
+<div class="card si"><div class="k">Cosa guardare</div><p id="split-look"></p></div>
+<div class="stat"><div class="k" id="split-score-label"></div><div class="v" id="split-score"></div><div id="split-best"></div></div>
+<div class="stat" id="split-total-card" hidden><div class="k" id="split-total-label"></div><div class="v" id="split-total"></div><div class="mini">Calcolato sui gruppi già costruiti nel training</div></div>
+<p class="small-note" id="split-note"></p><button class="btn" data-next="tree">Segui le altre domande →</button>
+</aside></div></section>
+<section id="panel-tree" class="learning-panel" hidden>
+<div class="row"><button class="btn" id="m-esplora" aria-pressed="true">Esplora</button><button class="btn" id="m-casi" aria-pressed="false">Domande di business</button></div>
+
+<section id="casi" hidden><div class="casi" id="casi-list"></div><div class="question-panel"><p class="domanda" id="c-dom"></p><p id="c-txt"></p><div class="nav"><button class="btn" id="c-prev">Indietro</button><button class="btn pri" id="c-next">Avanti</button><span class="mini" id="c-n"></span></div><div class="ris answer" id="c-ris" hidden></div></div></section>
+<div class="row toolbar"><span class="depth-label">Profondità massima</span><div class="pills" id="depths"><button data-depth="1">1</button><button data-depth="2" class="on">2</button><button data-depth="3">3</button></div><label for="features" class="depth-label">Variabili</label><select class="mode-select" id="features"></select><button class="btn reset" id="reset">Ricomincia</button></div>
+<p class="explain" id="intro"></p>
+<main><div class="main"><section aria-label="Albero decisionale"><div class="tree-wrap" id="tree-wrap"><svg id="tree" role="group" aria-label="Albero decisionale con percorso evidenziato"></svg></div><div class="row" style="margin-top:10px"><button class="btn" id="step">Segui un passo</button><button class="btn" id="all">Mostra tutto il percorso</button><span class="model-summary" id="summary"></span></div><p class="tree-hint">Il viola segue la tua osservazione. Clicca un nodo per leggere i dati che contiene.</p></section>
+<aside class="side"><div class="card controls"><div class="k" id="obs-title"></div><label for="x0" id="label0"></label><input id="x0" type="range"><label for="x1" id="label1"></label><input id="x1" type="range"><div id="threshold-block" hidden><label for="threshold">Soglia di classificazione <b id="threshold-value"></b></label><input id="threshold" type="range" min="0.05" max="0.95" step="0.05" value="0.5"></div></div>
+<div class="card soft" aria-live="polite" aria-atomic="true"><div class="k">Previsione nella foglia <span id="leaf-label"></span></div><div class="prediction" id="prediction"></div><div id="prediction-detail" class="mini"></div><div id="prob-bar" class="bar" hidden><span></span></div></div>
+<div class="path-text" id="path"></div><p class="small-note" id="unused-note"></p></aside></div>
+<div class="lower"><section><h2 class="section-title" id="plot-title"></h2><svg id="plot" class="plot" role="img" aria-label="Regioni dell’albero e osservazione da prevedere" viewBox="0 0 760 340"></svg><div class="legend" id="legend"></div><p class="small-note" id="plot-note"></p></section><aside><h2 class="section-title">Dentro il nodo</h2><div class="card" id="detail" aria-live="polite"></div></aside></div></main>
+</section>
+<section id="panel-test" class="learning-panel" hidden>
+<p class="lead">L’albero impara sul <b>training</b>. Il <b>test</b> contiene osservazioni che non ha mai visto.</p>
+<div id="sample-bar" class="sample-bar"></div>
+<div class="lesson-grid"><div>
+<div class="row"><label for="eval-depth">Profondità massima</label><select id="eval-depth" class="mode-select"></select><span id="eval-leaves" class="mini"></span></div>
+<div class="two-stats"><div class="stat"><div class="k">Errore sul training</div><div class="v" id="eval-train"></div></div><div class="stat"><div class="k">Errore sul test</div><div class="v" id="eval-test"></div></div></div>
+<h2 class="section-title">Più domande aiutano sui dati nuovi?</h2><svg id="eval-curve" viewBox="0 0 760 270" role="img" aria-label="Errore di training e test al variare della profondità"></svg>
+<div class="legend"><span class="key training">● Training</span><span class="key testing">● Test</span></div>
+<div id="test-errors"></div>
+</div><aside class="side"><div class="card si"><div class="k">Cosa guardare</div><p id="eval-look"></p></div>
+<div class="card"><div class="k">La misura dell’errore</div><p id="metric-help"></p></div>
+<div class="card" id="decision-control"><label for="decision">Soglia di classificazione <b id="decision-value"></b></label><input id="decision" type="range" min="5" max="95" step="5" value="50"><p class="small-note">Cambia la decisione, non le probabilità dell’albero.</p></div>
+<p class="small-note">Confronto didattico di profondità prefissate. Nel corso fissiamo il modello prima della valutazione finale: il test non serve a scegliere la profondità.</p>
+<button class="btn" data-next="forest">Combiniamo più alberi →</button></aside></div></section>
+<section id="panel-forest" class="learning-panel" hidden>
+<p class="lead">Stesso training, campioni con ripetizione diversi. Ogni albero prova una variabile estratta a caso a ogni divisione.</p>
+<div class="lesson-grid"><div>
+<div class="row"><label for="forest-n">Alberi nella foresta <b id="forest-count"></b></label><button class="btn pri" id="grow">▶ Aggiungi gli alberi</button></div><input id="forest-n" type="range" min="1" max="20" value="1">
+<div class="two-stats"><div class="stat"><div class="k">Errore sul training</div><div class="v" id="forest-train"></div></div><div class="stat"><div class="k">Errore sul test</div><div class="v" id="forest-test"></div></div></div>
+<svg id="forest-curve" viewBox="0 0 760 270" role="img" aria-label="Errore al crescere del numero di alberi"></svg><div class="legend"><span class="key training">● Training</span><span class="key testing">● Test</span></div>
+<h2 class="section-title">La prima domanda di ogni albero</h2><div id="forest-roots" class="roots"></div>
+</div><aside class="side"><div class="card si"><div class="k">Cosa guardare</div><p id="forest-look"></p></div>
+<div class="card"><label for="forest-case">Un’osservazione del test <b id="forest-case-value"></b></label><input id="forest-case" type="range" min="0" value="0"><div class="k">Le previsioni dei singoli alberi</div><svg id="forest-votes" viewBox="0 0 360 190" role="img" aria-label="Previsioni degli alberi e loro media"></svg><div id="forest-prediction"></div></div>
+<p class="small-note">Foresta illustrativa di 20 alberi, senza limite di profondità, minimo una osservazione per foglia. Il test è sempre lo stesso e resta escluso dall’addestramento.</p>
+</aside></div></section>
+<footer class="data-note mini" id="data-note"></footer>
+<script src="assets/albero-regressione-dati.js?v=20261201-minimo1"></script><script src="assets/alberi.js?v=20261201-minimo1"></script><script src="assets/alberi-crescita.js?v=20261201-minimo1"></script><script src="assets/alberi-percorso.js?v=20261201-minimo1"></script></body></html>
