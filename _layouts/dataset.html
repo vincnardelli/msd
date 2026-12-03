@@ -19,7 +19,10 @@ layout: default
 
   {% assign usi_cap = capitoli | where_exp: "w", "w.dataset contains page.slug" %}
   {% assign usi_esp = site.esplorazioni | where_exp: "e", "e.dataset contains page.slug" %}
-  {% if usi_cap.size > 0 or usi_esp.size > 0 %}
+  {% assign usi_eser = "" | split: "" %}
+  {% assign eserc_ord = site.esercitazioni | sort: 'number' %}
+  {% for e in eserc_ord %}{% for d in e.dati %}{% if d.file == page.file %}{% assign usi_eser = usi_eser | push: e %}{% endif %}{% endfor %}{% endfor %}
+  {% if usi_cap.size > 0 or usi_esp.size > 0 or usi_eser.size > 0 %}
   <h2>Dove si usa</h2>
   <div class="slide-dl slide-dl--codice slide-dl--nb">
     {% for w in usi_cap %}
@@ -39,6 +42,14 @@ layout: default
       </span>
     </div>
     {% endif %}{% endfor %}
+    {% endfor %}
+    {% for e in usi_eser %}
+    {% assign descr_uso = "" %}{% for d in e.dati %}{% if d.file == page.file and d.descr %}{% assign descr_uso = d.descr %}{% endif %}{% endfor %}
+    <a class="slide-dl__box" href="{{ site.baseurl }}{{ e.url }}">
+      <span class="slide-dl__icon slide-dl__icon--nb" aria-hidden="true">E{{ e.number }}</span>
+      <span class="slide-dl__txt"><span class="slide-dl__t">Esercitazione {{ e.number }}{% if e.etichetta %} {{ e.etichetta }}{% endif %} · {{ e.title }}</span><span class="slide-dl__d">{% if descr_uso != "" %}{{ descr_uso }}{% else %}{{ e.idea }}{% endif %}</span></span>
+      <span class="slide-dl__btn">Vai all'esercitazione →</span>
+    </a>
     {% endfor %}
     {% for e in usi_esp %}
     <a class="slide-dl__box" href="{{ site.baseurl }}{{ e.url }}">

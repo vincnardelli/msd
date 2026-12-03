@@ -13,6 +13,7 @@ layout: default
     <h1 class="modulo__title"><span class="modulo__num">E{{ page.number }}{% if page.etichetta %} {{ page.etichetta }}{% endif %}</span> {{ page.title }}</h1>
     <p class="modulo__idea">{{ page.idea }}</p>
 
+    {% if page.slides_pdf %}
     <div class="slide-dl">
       <a class="slide-dl__box" href="{{ site.baseurl }}/{{ page.slides_pdf }}" download>
         <span class="slide-dl__icon" aria-hidden="true">PDF</span>
@@ -20,6 +21,7 @@ layout: default
         <span class="slide-dl__btn">Scarica ↓</span>
       </a>
     </div>
+    {% endif %}
   </div>
 
   {% if page.notebook.size > 0 %}
