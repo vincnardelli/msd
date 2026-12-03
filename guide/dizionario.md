@@ -491,7 +491,7 @@ La y è un **numero**: negli esempi è `colonna`, e `colonna1`, `colonna2`, `col
 
 > **Come si legge.** **Il disegno** si legge dall'alto. Ogni riquadro è una **domanda** sulle x con una soglia (`colonna1 <= 43.4`): `True` a sinistra (sì), `False` a destra (no). `samples` dice quante righe arrivano lì, `value` la loro **media** della y. Le **foglie**, in fondo, sono le previsioni: `predict` scende fino alla foglia e dà la sua media.
 >
-> `max_depth=2`: al massimo 2 domande lungo un percorso, quindi al massimo 4 foglie. `random_state=1`: tutti ottengono lo stesso albero. Con più x, a ogni domanda l'albero sceglie da solo la x che divide meglio.
+> `max_depth=2`: al massimo 2 domande lungo un percorso, quindi al massimo 4 foglie. `random_state=1`: tutti ottengono lo stesso albero. Con più x, a ogni domanda l'albero sceglie da solo la x che divide meglio, e **non tutte le x compaiono sempre** (Cigarette con tre x e `max_depth=2`: solo le tasse). Se due x dividono le righe **allo stesso modo** è un pareggio: l'albero ne sceglie una a caso, e con `random_state=1` esce la stessa per tutti.
 
 > **Attenzione.** Le x vanno in una **tabella**, anche quando è una sola: `dataframe.select("colonna1")`, non `dataframe["colonna1"]`. In `predict` i nuovi valori hanno gli **stessi nomi** delle colonne usate per stimare. Senza `plt.show()`, fuori da Colab il disegno può non comparire.
 
@@ -514,7 +514,7 @@ Un albero troppo profondo impara a memoria le righe che ha visto (**overfitting*
 |---|---|---|
 | caricare il comando | `from sklearn.model_selection import train_test_split` | — |
 | dividere le righe: 80% training, 20% test | `X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=1)` | `set.seed(1); righe <- sample(nrow(dataframe), 0.8 * nrow(dataframe)); train <- dataframe[righe, ]; test <- dataframe[-righe, ]` |
-| con la y sì/no: la stessa quota di sì nei due pezzi | `train_test_split(X, y, test_size=0.2, random_state=1, stratify=y)` | `caret::createDataPartition(dataframe$y, p = 0.8)` |
+| con la y sì/no: la stessa quota di sì nei due pezzi (facoltativo, visto a lezione con Default) | `train_test_split(X, y, test_size=0.2, random_state=1, stratify=y)` | `caret::createDataPartition(dataframe$y, p = 0.8)` |
 | l'albero senza limite di profondità, sul training | `profondo = DecisionTreeRegressor(max_depth=None, random_state=1).fit(X_train, y_train)` | `profondo <- tree(colonna ~ colonna1, data = train)` |
 | l'MSE sul training e sul test | `((y_train - profondo.predict(X_train)) ** 2).mean(), ((y_test - profondo.predict(X_test)) ** 2).mean()` | `mean((test$colonna - predict(profondo, newdata = test))^2)` |
 | potare l'albero: limitare la profondità | `potato = DecisionTreeRegressor(max_depth=5, random_state=1).fit(X_train, y_train)` | `prune.tree(profondo, best = 5)` (`best` è il numero di foglie, non la profondità) |
@@ -522,6 +522,8 @@ Un albero troppo profondo impara a memoria le righe che ha visto (**overfitting*
 > **Come si legge.** **Overfitting**: MSE basso sul training e alto sul test. Ha studiato i dati, non il fenomeno. Per scegliere la profondità si provano più alberi e si tiene quello con l'**MSE del test più basso**; se due sono vicini, il più semplice. `test_size=0.2`: il 20% va nel test; `random_state=1`: la divisione è a caso, ma la stessa per tutti.
 
 > **Attenzione.** L'albero da confrontare va stimato sul **training** (`.fit(X_train, y_train)`): se è stimato su tutte le righe, il test l'ha già visto e il suo MSE sembra basso anche quando non lo è.
+
+> **Attenzione.** `random_state=1` fissa la parte casuale: quali righe vanno nel test e, a pari merito, quale domanda sceglie l'albero. Il numero non conta, conta usare sempre lo stesso. Se i numeri non tornano con quelli visti insieme: `random_state=1` sia in `train_test_split` sia in ogni albero; i dati letti dal sito così come sono; le celle eseguite **nell'ordine** (su Colab: Runtime → Esegui tutto). Con `stratify=y` o senza, i numeri cambiano un po', la conclusione no.
 
 ## L'albero di classificazione
 

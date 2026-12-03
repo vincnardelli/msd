@@ -4,9 +4,17 @@ title: Gli alberi decisionali
 idea: "Gli alberi di regressione e di classificazione: le domande sì/no, la soglia, la profondità, l'MSE; l'overfitting, training e test, potare l'albero; la matrice di confusione e il confronto con la retta e con la logistica."
 slides_pdf: slide/esercitazione_5.pdf
 notebook:
+  - file: esercitazione5
+    titolo: Gli alberi decisionali
+    descr: "Il codice visto a lezione, con i commenti: le sigarette (albero di regressione) e le università (albero di classificazione)"
+    dataset: cigarette
   - file: esercitazione5_da_soli
     titolo: Esercizi da soli
     descr: "Le case di Boston (albero di regressione) e la banca che telefona ai clienti (albero di classificazione): solo il testo degli esercizi"
+    dataset: boston
+  - file: esercitazione5_da_soli_svolta
+    titolo: Esercizi da soli, svolti
+    descr: "Gli stessi esercizi con il codice, i risultati e i commenti per leggerli"
     dataset: boston
 dati:
   - file: cigarette.csv
