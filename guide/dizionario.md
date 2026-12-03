@@ -14,7 +14,7 @@ Per ogni cosa che vuoi fare, come si scrive in **Python** (il comando di riferim
 <div class="slide-dl">
   <a class="slide-dl__box" href="{{ site.baseurl }}/guide/dizionario.pdf" download>
     <span class="slide-dl__icon">PDF</span>
-    <span class="slide-dl__txt"><span class="slide-dl__t">Dizionario Python-R</span><span class="slide-dl__d">15 pagine, da tenere accanto al notebook</span></span>
+    <span class="slide-dl__txt"><span class="slide-dl__t">Dizionario Python-R</span><span class="slide-dl__d">17 pagine, da tenere accanto al notebook</span></span>
     <span class="slide-dl__btn">Scarica ↓</span>
   </a>
 </div>
@@ -475,3 +475,65 @@ La **soglia** trasforma la probabilità in una previsione 0/1: `dataframe["prob"
 > **Come si legge.** In `confusion_matrix` le **righe** sono il reale (0, 1) e le **colonne** il previsto (0, 1): in alto a sinistra i veri negativi, in alto a destra i falsi positivi, in basso a sinistra i falsi negativi, in basso a destra i veri positivi. Nel report: `accuracy` è l'**accuratezza**; il `recall` della riga 1 è la **sensitività**, quello della riga 0 la **specificità**. `target_names` dà i nomi alle righe 0 e 1, `digits=3` i decimali; `print` lo mostra in colonna.
 
 > **Attenzione.** Si scrive **prima il reale, poi il previsto**: invertendoli si scambiano righe e colonne. Quando il sì è raro l'accuratezza è alta comunque: guardare anche la sensitività.
+
+## L'albero di regressione
+
+La y è un **numero**: negli esempi è `colonna`, e `colonna1`, `colonna2`, `colonna3` sono le x. A differenza di `smf.ols`, `sklearn` non usa la formula: vuole la **colonna della y** e la **tabella delle x**, separate.
+
+| cosa vuoi fare | Python | in R |
+|---|---|---|
+| caricare i comandi | `from sklearn.tree import DecisionTreeRegressor, DecisionTreeClassifier, plot_tree`<br>`import matplotlib.pyplot as plt` | `library(tree)` |
+| la y e la tabella delle x | `y = dataframe["colonna"]`<br>`X = dataframe.select("colonna1")` | — (si scrivono nella formula) |
+| stimare l'albero, con profondità al massimo 2 | `albero = DecisionTreeRegressor(max_depth=2, random_state=1).fit(X, y)` | `albero <- tree(colonna ~ colonna1, data = dataframe)` |
+| disegnare l'albero | `plot_tree(albero, feature_names=X.columns, impurity=False)`<br>`plt.show()` | `plot(albero); text(albero)` |
+| prevedere per nuovi valori | `albero.predict(pl.DataFrame({"colonna1": [10, 20]}))` | `predict(albero, newdata = data.frame(colonna1 = c(10, 20)))` |
+| con più x | `X = dataframe.select("colonna1", "colonna2", "colonna3")`, poi di nuovo `fit` | `tree(colonna ~ colonna1 + colonna2 + colonna3, data = dataframe)` |
+
+> **Come si legge.** **Il disegno** si legge dall'alto. Ogni riquadro è una **domanda** sulle x con una soglia (`colonna1 <= 43.4`): `True` a sinistra (sì), `False` a destra (no). `samples` dice quante righe arrivano lì, `value` la loro **media** della y. Le **foglie**, in fondo, sono le previsioni: `predict` scende fino alla foglia e dà la sua media.
+>
+> `max_depth=2`: al massimo 2 domande lungo un percorso, quindi al massimo 4 foglie. `random_state=1`: tutti ottengono lo stesso albero. Con più x, a ogni domanda l'albero sceglie da solo la x che divide meglio.
+
+> **Attenzione.** Le x vanno in una **tabella**, anche quando è una sola: `dataframe.select("colonna1")`, non `dataframe["colonna1"]`. In `predict` i nuovi valori hanno gli **stessi nomi** delle colonne usate per stimare. Senza `plt.show()`, fuori da Colab il disegno può non comparire.
+
+## Albero o retta: l'MSE
+
+L'**errore quadratico medio** (**MSE**, *Mean Squared Error*) è la media dei quadrati delle differenze tra i valori **reali** e i valori **previsti** dal modello. `lineare` è la retta con le stesse x, stimata con `smf.ols`.
+
+| cosa vuoi fare | Python | in R |
+|---|---|---|
+| l'MSE dell'albero | `((y - albero.predict(X)) ** 2).mean()` | `mean((dataframe$colonna - predict(albero))^2)` |
+| l'MSE della retta | `((y - lineare.predict()) ** 2).mean()` | `mean((dataframe$colonna - predict(lineare))^2)` |
+
+> **Come si legge.** `y - previsti` è l'errore di ogni riga, `** 2` lo eleva al quadrato, `.mean()` fa la media. Più è **basso**, meglio prevede: si sceglie il modello con l'MSE più basso. La radice dell'MSE dice di quanto si sbaglia in media, nell'unità della y (radice di 303: circa 17 pacchetti). L'albero non ha coefficienti: non si confronta con il summary.
+
+## Training e test: contro l'overfitting
+
+Un albero troppo profondo impara a memoria le righe che ha visto (**overfitting**): sui dati visti sbaglia pochissimo, sui dati nuovi tanto. I dati nuovi si **simulano**: il 20% delle righe resta da parte (il **test**), l'albero si stima sul resto (il **training**).
+
+| cosa vuoi fare | Python | in R |
+|---|---|---|
+| caricare il comando | `from sklearn.model_selection import train_test_split` | — |
+| dividere le righe: 80% training, 20% test | `X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=1)` | `set.seed(1); righe <- sample(nrow(dataframe), 0.8 * nrow(dataframe)); train <- dataframe[righe, ]; test <- dataframe[-righe, ]` |
+| con la y sì/no: la stessa quota di sì nei due pezzi | `train_test_split(X, y, test_size=0.2, random_state=1, stratify=y)` | `caret::createDataPartition(dataframe$y, p = 0.8)` |
+| l'albero senza limite di profondità, sul training | `profondo = DecisionTreeRegressor(max_depth=None, random_state=1).fit(X_train, y_train)` | `profondo <- tree(colonna ~ colonna1, data = train)` |
+| l'MSE sul training e sul test | `((y_train - profondo.predict(X_train)) ** 2).mean(), ((y_test - profondo.predict(X_test)) ** 2).mean()` | `mean((test$colonna - predict(profondo, newdata = test))^2)` |
+| potare l'albero: limitare la profondità | `potato = DecisionTreeRegressor(max_depth=5, random_state=1).fit(X_train, y_train)` | `prune.tree(profondo, best = 5)` (`best` è il numero di foglie, non la profondità) |
+
+> **Come si legge.** **Overfitting**: MSE basso sul training e alto sul test. Ha studiato i dati, non il fenomeno. Per scegliere la profondità si provano più alberi e si tiene quello con l'**MSE del test più basso**; se due sono vicini, il più semplice. `test_size=0.2`: il 20% va nel test; `random_state=1`: la divisione è a caso, ma la stessa per tutti.
+
+> **Attenzione.** L'albero da confrontare va stimato sul **training** (`.fit(X_train, y_train)`): se è stimato su tutte le righe, il test l'ha già visto e il suo MSE sembra basso anche quando non lo è.
+
+## L'albero di classificazione
+
+La y è **sì o no**, una colonna **0/1**: negli esempi si chiama `y`, come nella logistica. Cambiano solo `Classifier` al posto di `Regressor` e i nomi delle classi nel disegno.
+
+| cosa vuoi fare | Python | in R |
+|---|---|---|
+| stimare l'albero | `y = dataframe["y"]`<br>`X = dataframe.select("colonna1", "colonna2")`<br>`classif = DecisionTreeClassifier(max_depth=2, random_state=1).fit(X, y)` | `classif <- tree(factor(y) ~ colonna1 + colonna2, data = dataframe)` |
+| disegnarlo, con i nomi delle classi (prima 0, poi 1) | `plot_tree(classif, feature_names=X.columns, class_names=["no", "sì"], impurity=False)`<br>`plt.show()` | `plot(classif); text(classif)` |
+| la classe prevista, 0 o 1 | `classif.predict(X)` | `predict(classif, type = "class")` |
+| la matrice di confusione | `confusion_matrix(y, classif.predict(X))` | `table(dataframe$y, predict(classif, type = "class"))` |
+| accuratezza, sensitività, specificità | `print(classification_report(dataframe["y"], classif.predict(dataframe[["colonna1", "colonna2"]]), digits=3))` | `caret::confusionMatrix(predict(classif, type = "class"), factor(dataframe$y), positive = "1")` |
+| l'accuratezza sul test | `print(classification_report(y_test, classif.predict(X_test), digits=3))` | `caret::confusionMatrix(predict(classif, newdata = test, type = "class"), factor(test$y))` |
+
+> **Come si legge.** Nel disegno `value` sono i **conteggi** [quanti 0, quanti 1] del nodo; `class` è la classe **più comune**, cioè la previsione. `predict` dà già la classe, 0 o 1: non serve la soglia 0,5 della logistica. Matrice di confusione e report si leggono come in *Quanto indovina il modello*. Albero o logistica: si confrontano accuratezza, sensitività e specificità dei due report; più alte sono, meglio prevede.
