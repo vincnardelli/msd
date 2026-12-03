@@ -7,15 +7,15 @@ notebook:
   - file: esercitazione5
     titolo: Gli alberi decisionali
     descr: "Il codice visto a lezione, con i commenti: le sigarette (albero di regressione) e le università (albero di classificazione)"
-    dataset: cigarette
+    dataset: [cigarette, college]
   - file: esercitazione5_da_soli
     titolo: Esercizi da soli
     descr: "Le case di Boston (albero di regressione) e la banca che telefona ai clienti (albero di classificazione): solo il testo degli esercizi"
-    dataset: boston
+    dataset: [boston, bank]
   - file: esercitazione5_da_soli_svolta
     titolo: Esercizi da soli, svolti
     descr: "Gli stessi esercizi con il codice, i risultati e i commenti per leggerli"
-    dataset: boston
+    dataset: [boston, bank]
 dati:
   - file: cigarette.csv
     descr: "Da fare insieme in aula, albero di regressione: 48 stati degli Stati Uniti dal 1985 al 1995. Le tasse fanno vendere meno sigarette?"

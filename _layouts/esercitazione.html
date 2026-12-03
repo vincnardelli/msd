@@ -35,7 +35,7 @@ layout: default
           <span class="slide-dl__icon slide-dl__icon--nb" aria-hidden="true">IPYNB</span>
           <span class="slide-dl__txt"><span class="slide-dl__t">{{ nb.titolo }}</span>{% if nb.descr %}<span class="slide-dl__d">{{ nb.descr }}</span>{% endif %}</span>
           <span class="slide-dl__azioni">
-            {% if nb.dataset %}{% assign nds = site.dataset | where: 'slug', nb.dataset | first %}{% if nds %}<a href="{{ site.baseurl }}{{ nds.url }}">Dati: {{ nds.file }} →</a>{% endif %}{% endif %}
+            {% if nb.dataset %}{% assign nb_ds = nb.dataset | join: ',' | split: ',' %}{% for slug in nb_ds %}{% assign nds = site.dataset | where: 'slug', slug | first %}{% if nds %}<a href="{{ site.baseurl }}{{ nds.url }}">Dati: {{ nds.file }} →</a>{% endif %}{% endfor %}{% endif %}
             <a href="{{ colab }}/{{ path }}" target="_blank" rel="noopener">Apri in Colab ↗</a>
             <a href="{{ site.baseurl }}/{{ path }}" download>Scarica ↓</a>
           </span>
