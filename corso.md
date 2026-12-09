@@ -9,7 +9,7 @@ nav_order: 2
 # 📚 Il corso
 
 {% assign capitoli = site.capitoli | sort: 'number' %}
-{% assign nomi = "Dati e decisioni|Modelli di regressione|Alberi e random forest|Verso l'esame" | split: "|" %}
+{% assign nomi = "Dati e decisioni|Modelli di regressione|Alberi decisionali|Verso l'esame" | split: "|" %}
 {% for p in (1..4) %}
 {% assign idx = p | minus: 1 %}
 {% assign nsez = capitoli | where: 'sezione', p | size %}{% if nsez > 0 %}

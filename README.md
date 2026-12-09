@@ -71,8 +71,8 @@ Al termine del corso, gli studenti saranno in grado di applicare i concetti teor
 ## 🧭 Il percorso
 
 <div class="sezioni sezioni--4">
-{% assign sez_t = "Dati e decisioni|Modelli di regressione|Alberi e random forest|Verso l'esame" | split: "|" %}
-{% assign sez_d = "Perché decidere con i dati, cosa può andare storto, e la statistica descrittiva che serve prima di ogni modello.|Il modello lineare per prevedere un numero, il modello logistico per prevedere un sì o un no, e come scegliere la soglia.|Alberi decisionali e random forest, a confronto con i modelli di regressione.|Una prova d'esame completa, risolta insieme." | split: "|" %}
+{% assign sez_t = "Dati e decisioni|Modelli di regressione|Alberi decisionali|Verso l'esame" | split: "|" %}
+{% assign sez_d = "Perché decidere con i dati, cosa può andare storto, e la statistica descrittiva che serve prima di ogni modello.|Il modello lineare per prevedere un numero, il modello logistico per prevedere un sì o un no, e come scegliere la soglia.|Alberi decisionali di regressione e classificazione, a confronto con i modelli di regressione.|Una prova d'esame completa, risolta insieme." | split: "|" %}
 {% for p in (1..4) %}{% assign i = p | minus: 1 %}{% assign del_sez = capitoli | where: 'sezione', p %}{% assign primo = del_sez | first %}{% assign ultimo = del_sez | last %}
 {% if del_sez.size > 0 %}
   <a href="{{ site.baseurl }}{{ primo.url }}" class="sezione sezione--{{ p }}">
@@ -98,4 +98,4 @@ Tutto il codice del corso è in **Python**, in notebook (`.ipynb`) che si aprono
 - **Python**: notebook in Google Colab o Jupyter, le librerie pandas, statsmodels e scikit-learn per l'analisi statistica.
 - **Regressione**: Richiami di regressione lineare semplice e multipla, modelli logit per variabili dipendenti binarie.
 - **Alberi decisionali**: Approccio agli alberi di decisione per regressione e classificazione.
-- **Machine Learning**: Applicazione di Random Forest con divisione train-test e valutazione degli errori.
+- **Machine Learning**: divisione tra training e test, overfitting e valutazione degli errori di previsione.

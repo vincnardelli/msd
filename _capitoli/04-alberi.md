@@ -4,7 +4,7 @@ title: "Prevedere con gli alberi"
 sezione: 3
 idea: "Dividere i dati con poche domande, leggere una previsione e capire come l’albero la costruisce."
 slides_pdf: slide/lezione_4.pdf
-slides_descr: "Alberi di regressione e classificazione: crescita, train e test, random forest"
+slides_descr: "Alberi di regressione e classificazione: crescita, train e test, overfitting"
 notebook:
   - file: alberi_regressione
     tipo: lezione
@@ -22,7 +22,7 @@ dati:
   - file: carseats.csv
   - file: default.csv
 concepts_required: [regressione lineare semplice, regressione logistica, soglia di classificazione]
-concepts_new: [alberi di regressione, alberi di classificazione, split e foglie, partizione dello spazio, impurità di Gini, profondità dell’albero, train e test, sovradattamento, random forest]
+concepts_new: [alberi di regressione, alberi di classificazione, split e foglie, partizione dello spazio, impurità di Gini, profondità dell’albero, train e test, sovradattamento]
 ---
 
 - Alberi di regressione: soglie, regioni e media della risposta nella foglia.
@@ -30,4 +30,3 @@ concepts_new: [alberi di regressione, alberi di classificazione, split e foglie,
 - Leggere lo stesso modello nell’albero e nel grafico delle regioni.
 - Costruire l’albero un nodo alla volta e osservare come cambia la suddivisione con la profondità.
 - Separare training e test e confrontare gli errori su dati già visti e osservazioni nuove.
-- Combinare più alberi e leggere la previsione media di una foresta.
