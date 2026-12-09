@@ -9,13 +9,13 @@ notebook:
   - file: ripasso_palestre
     tipo: lezione
     titolo: "Le palestre: quanto spende un abbonato, chi non rinnova"
-    descr: "Selezione delle variabili, retta contro albero con l'MSE; poi cambia la y: logistica contro albero con accuratezza, sensitività e specificità"
+    descr: "Selezione delle variabili, retta e albero di regressione; poi cambia la y: logistica e albero di classificazione. Training e test solo per gli alberi"
     dataset: palestre
 dati:
   - file: palestre.csv
 dataset: [palestre]
 concepts_required: [regressione multipla, a parità degli altri, R² aggiustato, regressione logistica, odds ratio, AIC, alberi di regressione e classificazione, training e test, matrice di confusione]
-concepts_new: [scegliere il modello dalla y, selezione delle variabili, confronto tra modelli sul test, costo degli errori]
+concepts_new: [scegliere il modello dalla y, selezione delle variabili, valutare un albero sul test, costo degli errori]
 ---
 
 - La mappa del corso: y numerica o sì/no, modello che si legge o modello flessibile
