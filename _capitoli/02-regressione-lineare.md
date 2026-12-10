@@ -36,7 +36,7 @@ explorations: [regressione-retta, regressione-fiducia]
 ---
 
 - Dalla domanda alla retta: le domande del direttore marketing sui dati Advertising, la retta dei minimi quadrati, leggere intercetta e pendenza come decisioni
-- Quanto spiega il modello: R², correlazione ed errore tipico; prevedere, ed estrapolare
+- Quanto spiega il modello: R², correlazione e RSE; prevedere, ed estrapolare
 - Quanto fidarsi delle stime: campioni ripetuti, errore standard, intervalli di confidenza, test t e p-value, la tabella dei risultati
 - Più variabili insieme: la regressione multipla, il paradosso dei giornali, la statistica F, l'R² aggiustato, la selezione delle variabili
 - Variabili qualitative: dummy, categoria di riferimento, rette parallele
