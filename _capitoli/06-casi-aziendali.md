@@ -67,7 +67,7 @@ dati:
   - file: palestre.csv
 dataset: [canali, punti_vendita, pratiche, checkout, pagamenti, dipendenti, carseats, palestre]
 concepts_required: [regressione multipla, a parità degli altri, regressione logistica, odds ratio, matrice di confusione, soglia di classificazione, alberi di classificazione, training e test]
-concepts_new: [dal coefficiente al ritorno economico, effetto e associazione, A/B test, soglia e costi degli errori, quota di pareggio, errore tipico di una previsione, confronto tra modelli con i costi]
+concepts_new: [dal coefficiente al ritorno economico, effetto e associazione, A/B test, soglia e costi degli errori, quota di pareggio, previsione al netto dei costi, confronto tra modelli con i costi]
 ---
 
 - Quanto vale? Un coefficiente moltiplicato per un margine (casi 1 e 2)
